@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-inherit="sale.ProductConfiguratorDialog" t-inherit-mode="extension" xml:space="preserve">
+        <xpath expr="//Dialog" position="attributes">
+            <attribute name="contentClass">'o_sale_product_configurator_dialog' + (isMultiColour ? ' ie_multi_colour' : '')</attribute>
+        </xpath>
+        <xpath expr="//ProductList[1]" position="after">
+            <div t-if="isMultiColour" class="ie_colour_picker mb-4">
+                <div class="d-flex justify-content-between align-items-baseline mb-2">
+                    <span class="h5 mb-0 ie_section_title"><t t-out="multiTitle"/></span>
+                    <span class="ie_count_pill"><t t-out="multiSelectedCount"/> selected · <t t-out="multiTotalQty"/> units</span>
+                </div>
+                <div class="ie_set_bar d-flex align-items-center gap-3 mb-3 p-3">
+                    <div class="form-check form-switch mb-0 ie_set_switch">
+                        <input type="checkbox" class="form-check-input" id="ie-set-toggle" t-att-checked="multi.isSet" t-on-change="onToggleSet"/>
+                        <label class="form-check-label fw-semibold" for="ie-set-toggle">SET</label>
+                    </div>
+                    <small class="text-muted flex-grow-1">All variants selected together; untick any card to leave it out. One quantity applies to the selected ones.</small>
+                    <div t-if="multi.isSet" class="d-flex align-items-center gap-2">
+                        <span class="small">Set qty</span>
+                        <div class="input-group input-group-sm flex-nowrap" style="width:130px">
+                            <button type="button" class="btn btn-secondary" t-on-click="() =&gt; this.onSetQtyStep(-1)"><i class="fa fa-minus"/></button>
+                            <input type="number" min="1" class="form-control text-center" t-att-value="multi.setQty" t-on-change="onSetQty"/>
+                            <button type="button" class="btn btn-secondary" t-on-click="() =&gt; this.onSetQtyStep(1)"><i class="fa fa-plus"/></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="ie_card_grid">
+                    <div t-foreach="multiRows" t-as="row" t-key="row.key" class="ie_card" t-att-class="{'ie_card_selected': row.pick.selected, 'ie_card_disabled': row.pick.excluded}" t-on-click="() =&gt; this.onToggleColour(row.key)">
+                        <span t-if="row.pick.selected" class="ie_card_check"><i class="fa fa-check"/></span>
+                        <div class="ie_card_img">
+                            <img t-att-src="multiImage(row.pick)" alt=""/>
+                        </div>
+                        <div class="ie_card_label">
+                            <span t-if="row.pick.html_color" class="ie_card_dot" t-attf-style="background:#{row.pick.html_color}"/>
+                            <span class="fw-semibold" t-out="row.pick.label"/>
+                        </div>
+                        <div class="ie_card_price text-muted small">
+                            <t t-if="row.pick.excluded">Unavailable</t>
+                            <t t-elif="row.pick.price" t-out="formatMultiPrice(row.pick.price)"/>
+                            <t t-else=""> </t>
+                        </div>
+                        <div t-if="row.pick.selected and multi.isSet" class="ie_card_qty text-center fw-semibold">× <t t-out="row.pick.qty"/></div>
+                        <div t-elif="row.pick.selected" class="ie_card_qty" t-on-click.stop="">
+                            <div class="input-group input-group-sm flex-nowrap">
+                                <button type="button" class="btn btn-secondary" t-on-click="() =&gt; this.onColourQtyStep(row.key, -1)"><i class="fa fa-minus"/></button>
+                                <input type="number" min="1" class="form-control text-center" t-att-value="row.pick.qty" t-on-change="(ev) =&gt; this.onColourQty(row.key, ev)"/>
+                                <button type="button" class="btn btn-secondary" t-on-click="() =&gt; this.onColourQtyStep(row.key, 1)"><i class="fa fa-plus"/></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

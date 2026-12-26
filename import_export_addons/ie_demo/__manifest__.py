@@ -1,0 +1,15 @@
+{
+    'name': 'Import/Export Demo (Purchase to Sale)',
+    'version': '19.0.1.0.0',
+    'category': 'Sales',
+    'summary': 'Demo: China sourcing (CRM) -> purchase order -> stock -> salesperson order -> admin notification',
+    'author': 'Codetrade',
+    'depends': ['l10n_in', 'sale_management', 'crm', 'sale_crm', 'sale_stock', 'purchase_stock', 'base_automation'],
+    'data': ['security/security.xml', 'security/ir.model.access.csv', 'views/views.xml', 'views/reports.xml'],
+    'assets': {'web.assets_backend': ['ie_demo/static/src/multi_colour/*', 'ie_demo/static/src/invoice_group/*',
+            'ie_demo/static/src/variant_gallery/*']},
+    'post_init_hook': 'post_init',
+    'license': 'LGPL-3',
+    'installable': True,
+    'application': False,
+}

@@ -1,0 +1,100 @@
+// Multi colour mode: the quantity/price of the main product are managed per colour below.
+.o_sale_product_configurator_dialog.ie_multi_colour {
+    .o_sale_product_configurator_table:not(.o_sale_product_configurator_table_optional) tr:first-child .o_sale_product_configurator_qty {
+        display: none;
+    }
+}
+
+.o_sale_product_configurator_dialog.ie_multi_colour .ie_card_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+    .ie_card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 10px;
+        border: 2px solid var(--border-color, #dee2e6);
+        border-radius: 12px;
+        background: #fff;
+        cursor: pointer;
+        transition: border-color .15s, box-shadow .15s, transform .15s;
+        &:hover:not(.ie_card_disabled) {
+            border-color: var(--primary, #714b67);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+            transform: translateY(-2px);
+        }
+        &.ie_card_selected {
+            border-color: var(--primary, #714b67);
+            background: rgba(113, 75, 103, .06);
+            box-shadow: 0 0 0 1px var(--primary, #714b67);
+        }
+        &.ie_card_disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+        .ie_card_img {
+            width: 100%;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: #f6f6f8;
+            overflow: hidden;
+            img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        }
+        .ie_card_label { display: flex; align-items: center; gap: 6px; text-align: center; }
+        .ie_card_dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); flex: none; }
+        .ie_card_check {
+            position: absolute; top: 6px; right: 6px; z-index: 1;
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--primary, #714b67); color: #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 12px;
+        }
+        .ie_card_qty { width: 100%; }
+    }
+}
+
+.o_sale_product_configurator_dialog.ie_multi_colour {
+    .modal-header { background: linear-gradient(135deg, var(--primary, #714b67), #a06a94); color: #fff;
+        .modal-title, .btn-close { color: #fff; filter: none; }
+        .btn-close { filter: invert(1) grayscale(1) brightness(2); }
+    }
+    .modal-body { background: #fafafc; }
+    .modal-footer { background: #fff; border-top: 1px solid #eee; box-shadow: 0 -4px 12px rgba(0,0,0,.04);
+        .btn-primary { padding: 8px 28px; font-weight: 600; border-radius: 8px; }
+        .o_sale_product_configurator_total, span { font-weight: 600; }
+    }
+    .o_sale_product_configurator_table:first-of-type img, .o_product_image img { border-radius: 12px; }
+    .ie_section_title { position: relative; padding-left: 12px;
+        &::before { content: ""; position: absolute; left: 0; top: 15%; bottom: 15%; width: 4px; border-radius: 2px; background: var(--primary, #714b67); } }
+    .ie_count_pill { background: rgba(113,75,103,.12); color: var(--primary, #714b67); font-weight: 600;
+        font-size: .8rem; padding: 3px 12px; border-radius: 999px; }
+    .ie_set_bar { background: linear-gradient(90deg, rgba(113,75,103,.10), rgba(113,75,103,.02));
+        border: 1px dashed var(--primary, #714b67); border-radius: 12px;
+        .form-check-input { width: 2.6em; height: 1.35em; cursor: pointer; }
+        .form-check-input:checked { background-color: var(--primary, #714b67); border-color: var(--primary, #714b67); }
+        .form-check-label { letter-spacing: 1px; cursor: pointer; } }
+    .ie_card_grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px;
+        .ie_card { padding: 12px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+            .ie_card_img { border-radius: 12px; background: radial-gradient(circle at 50% 40%, #fff, #eef0f4); }
+            .ie_card_label { font-size: 1rem; margin-top: 4px; }
+            .ie_card_price { font-weight: 600; color: var(--primary, #714b67) !important; }
+            .ie_card_qty.fw-semibold { background: var(--primary, #714b67); color: #fff; border-radius: 999px; padding: 2px 0; }
+        }
+        .ie_card.ie_card_selected { background: #fff; box-shadow: 0 6px 18px rgba(113,75,103,.25); }
+    }
+}
+
+.o_sale_product_configurator_dialog.ie_multi_colour .ie_set_bar {
+    .ie_set_switch {
+        display: flex; align-items: center; gap: 10px;
+        padding-left: 0; min-height: 0; flex: none;
+        .form-check-input { float: none; margin: 0; flex: none; }
+        .form-check-label { margin: 0; line-height: 1; }
+    }
+    > small { min-width: 0; }
+}

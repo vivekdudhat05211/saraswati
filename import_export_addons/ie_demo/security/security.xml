@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Standard Odoo lets every salesperson validate deliveries. In this business only the
+         Admin / godown validate (release + dispatch): salespersons get read-only access. -->
+    <record id="sale_stock.access_stock_picking_salesman" model="ir.model.access">
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="sale_stock.access_stock_move_salesman" model="ir.model.access">
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

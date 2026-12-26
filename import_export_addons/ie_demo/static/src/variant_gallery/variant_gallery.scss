@@ -1,0 +1,45 @@
+.ie_variant_gallery {
+    &.o_kanban_renderer, .o_kanban_renderer {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 14px;
+        padding: 4px;
+    }
+    .o_kanban_record {
+        width: auto !important;
+        flex: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+    .ie_vcard {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 12px;
+        text-align: center;
+        border: 2px solid var(--border-color, #dee2e6);
+        border-radius: 14px;
+        background: #fff;
+        transition: border-color .15s, box-shadow .15s, transform .15s;
+        &:hover {
+            border-color: var(--primary, #714b67);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+            transform: translateY(-2px);
+        }
+        .ie_vcard_img {
+            width: 100%;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #f6f6f8;
+            overflow: hidden;
+            .o_field_image, img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        }
+        .ie_vcard_price { font-weight: 600; color: var(--primary, #714b67); }
+    }
+}
