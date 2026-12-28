@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-inherit="sale.ProductConfiguratorDialog" t-inherit-mode="extension" xml:space="preserve">
+        <xpath expr="//Dialog" position="attributes">
+            <attribute name="contentClass">'o_sale_product_configurator_dialog' + (isMultiVariant ? ' o_multi_variant' : '')</attribute>
+        </xpath>
+        <xpath expr="//ProductList[1]" position="after">
+            <div t-if="isMultiVariant" class="o_variant_picker border-top pt-3 mb-3">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <div class="me-auto">
+                        <span class="h5 mb-0">Variants</span>
+                        <span class="text-muted ms-2" t-out="multiTitle"/>
+                    </div>
+                    <span class="o_variant_count text-muted"><t t-out="multiSelectedCount"/> selected · <t t-out="multiTotalQty"/> <t t-if="multiTotalQty === 1">unit</t><t t-else="">units</t></span>
+                </div>
+                <div class="o_variant_set_bar d-flex flex-wrap align-items-center gap-3 mb-3 px-3 py-2 border rounded">
+                    <div class="form-check form-switch d-flex align-items-center gap-2 ps-0 mb-0">
+                        <input type="checkbox" class="form-check-input ms-0 mt-0" id="o_variant_set_toggle" t-att-checked="multi.isSet" t-on-change="onToggleSet"/>
+                        <label class="form-check-label fw-bold" for="o_variant_set_toggle">SET</label>
+                    </div>
+                    <span class="o_variant_set_help text-muted small">Select all variants with one quantity. Untick a variant to leave it out.</span>
+                    <div t-if="multi.isSet" class="d-flex align-items-center gap-2">
+                        <span class="small">Quantity per variant</span>
+                        <div class="o_variant_qty input-group input-group-sm flex-nowrap">
+                            <button type="button" class="btn btn-secondary" aria-label="Remove one" t-on-click="() =&gt; this.onSetQtyStep(-1)"><i class="oi oi-minus"/></button>
+                            <input type="number" min="1" class="form-control text-center" aria-label="Quantity per variant" t-att-value="multi.setQty" t-on-change="onSetQty"/>
+                            <button type="button" class="btn btn-secondary" aria-label="Add one" t-on-click="() =&gt; this.onSetQtyStep(1)"><i class="oi oi-plus"/></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="o_variant_card_grid">
+                    <div t-foreach="multiRows" t-as="row" t-key="row.key" class="o_variant_card" t-att-class="{'o_variant_card_selected': row.pick.selected, 'o_variant_card_disabled': row.pick.excluded}" t-on-click="() =&gt; this.onToggleVariant(row.key)">
+                        <span t-if="row.pick.selected" class="o_variant_card_check"><i class="fa fa-check"/></span>
+                        <div class="o_variant_card_img">
+                            <img t-att-src="multiImage(row.pick)" alt=""/>
+                        </div>
+                        <div class="o_variant_card_label">
+                            <span t-if="row.pick.html_color" class="o_variant_card_dot" t-attf-style="background:#{row.pick.html_color}"/>
+                            <span class="fw-semibold" t-out="row.pick.label"/>
+                        </div>
+                        <div class="o_variant_card_price text-muted small">
+                            <t t-if="row.pick.excluded">Unavailable</t>
+                            <t t-elif="row.pick.price" t-out="formatMultiPrice(row.pick.price)"/>
+                            <t t-else=""> </t>
+                        </div>
+                        <div t-if="row.pick.selected and multi.isSet" class="o_variant_card_qty text-center fw-semibold">× <t t-out="row.pick.qty"/></div>
+                        <div t-elif="row.pick.selected" class="o_variant_card_qty" t-on-click.stop="">
+                            <div class="input-group input-group-sm flex-nowrap">
+                                <button type="button" class="btn btn-secondary" t-on-click="() =&gt; this.onVariantQtyStep(row.key, -1)"><i class="fa fa-minus"/></button>
+                                <input type="number" min="1" class="form-control text-center" t-att-value="row.pick.qty" t-on-change="(ev) =&gt; this.onVariantQty(row.key, ev)"/>
+                                <button type="button" class="btn btn-secondary" t-on-click="() =&gt; this.onVariantQtyStep(row.key, 1)"><i class="fa fa-plus"/></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_order_confirmed" model="mail.template">
+        <field name="name">Admin alert: Sales Order confirmed</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="subject">Order {{ object.name }} confirmed by {{ object.user_id.name }} - {{ object.partner_id.name }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="email_to" eval="False"/>
+        <field name="partner_to" eval="str(ref('base.partner_admin'))"/>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+<p><strong><t t-out="object.user_id.name or object.create_uid.name"/></strong> has confirmed a sales order.
+Please release the delivery.</p>
+<table style="border-collapse:collapse">
+  <tr><td style="padding:2px 12px 2px 0"><b>Order</b></td><td t-out="object.name"/></tr>
+  <tr><td style="padding:2px 12px 2px 0"><b>Customer</b></td><td t-out="object.partner_id.name"/></tr>
+  <tr><td style="padding:2px 12px 2px 0"><b>Amount</b></td><td t-out="format_amount(object.amount_total, object.currency_id)"/></tr>
+  <tr><td style="padding:2px 12px 2px 0"><b>Salesperson</b></td><td t-out="object.user_id.name"/></tr>
+  <tr><td style="padding:2px 12px 2px 0;vertical-align:top"><b>Products</b></td>
+      <td><t t-foreach="object.order_line" t-as="l"><t t-out="l.product_uom_qty" t-options='{"widget":"integer"}'/> x <t t-out="l.product_id.display_name"/><br/></t></td></tr>
+</table>
+</div>
+        </field>
+    </record>
+</odoo>

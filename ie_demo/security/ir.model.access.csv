@@ -1,6 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_crm_lead_purchase,crm.lead purchase user,crm.model_crm_lead,purchase.group_purchase_user,1,1,1,0
-access_crm_tag_purchase,crm.tag purchase user,sales_team.model_crm_tag,purchase.group_purchase_user,1,1,1,0
-access_crm_stage_purchase,crm.stage purchase user,crm.model_crm_stage,purchase.group_purchase_user,1,0,0,0
-access_crm_team_purchase,crm.team purchase user,sales_team.model_crm_team,purchase.group_purchase_user,1,0,0,0
-access_crm_lost_purchase,crm.lost.reason purchase user,crm.model_crm_lost_reason,purchase.group_purchase_user,1,0,0,0

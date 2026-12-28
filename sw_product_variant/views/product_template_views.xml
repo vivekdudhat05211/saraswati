@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_variants_gallery" model="ir.ui.view">
+        <field name="name">product.template.form.variants.gallery (sw_product_variant)</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <group name="internal_notes" position="after">
+                <group name="variants_gallery" string="Variants" invisible="product_variant_count &lt;= 1">
+                    <field name="product_variant_ids" colspan="2" nolabel="1" readonly="1">
+                        <kanban create="0" delete="0" class="o_kanban_mobile o_variant_gallery">
+                            <field name="id"/>
+                            <field name="display_name"/>
+                            <field name="image_variant_128"/>
+                            <field name="qty_available"/>
+                            <field name="lst_price"/>
+                            <templates>
+                                <t t-name="card">
+                                    <div class="o_variant_tile">
+                                        <div class="o_variant_tile_img">
+                                            <field name="image_128" widget="image" options="{'size': [128, 128]}"/>
+                                        </div>
+                                        <strong class="o_variant_tile_name"><field name="display_name"/></strong>
+                                        <div class="o_variant_tile_price"><field name="lst_price"/></div>
+                                        <span t-attf-class="badge rounded-pill #{record.qty_available.raw_value &gt; 0 ? 'text-bg-success' : 'text-bg-danger'}">
+                                            On hand: <field name="qty_available"/>
+                                        </span>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>
