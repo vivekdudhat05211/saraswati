@@ -1,0 +1,225 @@
+//------------------------------------------------------------------------------
+// Backend Theme: web client design (Community and Enterprise, light mode).
+// Images use literal module paths: Odoo rewrites url()s that do not start with "/".
+//------------------------------------------------------------------------------
+
+$heading-font: ("Rozha One", $o-font-family-sans-serif);
+
+// Enterprise styles its navbar entries with CSS custom properties (light hover, coloured app switcher):
+// keep white text on the flag colour in both editions.
+// Plain CSS values: Sass does not evaluate functions inside custom properties.
+body .o_main_navbar {
+    --NavBar-entry-color: rgba(255, 255, 255, .92);
+    --NavBar-entry-color--hover: #FFFFFF;
+    --NavBar-entry-color--active: #FFFFFF;
+    --NavBar-entry-backgroundColor--hover: rgba(0, 0, 0, .18);
+    --NavBar-entry-backgroundColor--focus: rgba(0, 0, 0, .18);
+    --NavBar-entry-backgroundColor--active: rgba(0, 0, 0, .26);
+    --NavBar-entry-borderColor-active: transparent;
+    --NavBar-menuToggle-color: #FFFFFF;
+}
+
+// Navbar: navy + purple band under it -------------------------------------
+.o_main_navbar {
+    background-color: $navbar-color;
+    border-bottom: 0;
+    .o_menu_brand {
+        font-family: $heading-font;
+        letter-spacing: .02em;
+    }
+}
+
+header.o_navbar {
+    &::after {
+        content: '';
+        display: block;
+        height: 5px;
+        background: $brand-color;
+        pointer-events: none;
+    }
+}
+
+// Views ------------------------------------------------------------------------
+.o_form_view {
+    .o_form_sheet {
+        border-top: 4px solid $brand-color;
+    }
+    .oe_title h1 {
+        font-family: $heading-font;
+    }
+    .o_notebook .nav-link.active {
+        box-shadow: inset 0 3px 0 $accent-color;
+    }
+}
+
+.o_list_renderer .o_list_table thead {
+    background-color: rgba($page-background, .7);
+    border-bottom: 2px solid rgba($brand-color, .5);
+}
+
+.o_kanban_renderer {
+    .o_kanban_record:not(.o_kanban_ghost):hover {
+        box-shadow: inset 3px 0 0 $brand-color, 0 .25rem .75rem rgba(#000000, .08);
+    }
+    .o_column_title {
+        font-family: $heading-font;
+    }
+}
+
+// Enterprise home menu: the navbar stays in the flag colour (Enterprise makes it transparent there,
+// which would leave the white navbar text on a light background) -------------------------------
+body.o_home_menu_background .o_main_navbar {
+    background-color: $navbar-color !important;
+}
+
+// Enterprise home menu: plain background (a custom company background is kept) ---------
+body.o_home_menu_background:not(.o_home_menu_background_custom) {
+    background: $page-background !important;
+    .o_home_menu .o_app {
+        .o_caption {
+            color: $ink-color;
+            text-shadow: none;
+        }
+        &:hover .o_app_icon, &:focus .o_app_icon {
+            box-shadow: 0 0 0 3px $accent-color;
+        }
+    }
+}
+
+// Community app drawer (static/src/js/app_drawer.js) ------------------------------------
+body.app-drawer-open {
+    overflow: hidden;
+}
+
+.app-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1045;  // above the navbar, below Odoo dialogs (1050+)
+    overflow-y: auto;
+    color: $ink-color;
+    background-color: $page-background;
+    animation: app-drawer-in .18s ease-out;
+
+    .app-drawer-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+    }
+    .app-drawer-band {
+        height: 5px;
+        background: $brand-color;
+    }
+    .app-drawer-head {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+    }
+    .app-drawer-close {
+        order: 1;  // after the search box, still first for the Tab key
+        margin-left: auto;
+        width: 2.75rem;
+        height: 2.75rem;
+        flex: none;
+        border: 0;
+        border-radius: 50%;
+        background: rgba($ink-color, .08);
+        color: $ink-color;
+        font-size: 1.5rem;
+        line-height: 1;
+        &:hover, &:focus-visible {
+            background: rgba($ink-color, .16);
+        }
+    }
+    .app-drawer-search {
+        flex: 1;
+        max-width: 520px;
+        padding: .7rem 1rem;
+        border: 2px solid rgba($ink-color, .15);
+        border-radius: .75rem;
+        background: #FFFFFF;
+        &:focus {
+            border-color: $brand-color;
+            box-shadow: 0 0 0 .2rem rgba($brand-color, .2);
+        }
+    }
+    .app-drawer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 1.25rem .75rem;
+    }
+    .app-drawer-app {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .55rem;
+        padding: .6rem .4rem;
+        border-radius: 1rem;
+        color: $ink-color;
+        text-align: center;
+        text-decoration: none;
+        transition: background-color .15s ease, transform .15s ease;
+        &:hover, &:focus-visible {
+            background: rgba(#FFFFFF, .75);
+            transform: translateY(-2px);
+            outline: none;
+            box-shadow: 0 0 0 2px $brand-color;
+        }
+    }
+    .app-drawer-item[hidden] {
+        display: none;
+    }
+    .app-drawer-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 1rem;
+        background: #FFFFFF;
+        box-shadow: 0 .35rem 1rem rgba(#000000, .12);
+        object-fit: cover;
+    }
+    .app-drawer-icon-text {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        background: $brand-color;
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+    .app-drawer-app-name {
+        font-size: .9rem;
+        font-weight: 600;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+    .app-drawer-empty {
+        color: rgba($ink-color, .78);
+    }
+}
+
+
+@keyframes app-drawer-in {
+    from { opacity: 0; transform: scale(.985); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-drawer, .app-drawer .app-drawer-app {
+        animation: none;
+        transition: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .app-drawer {
+        .app-drawer-inner {
+            padding: 1.25rem 1rem 3rem;
+        }
+        .app-drawer-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+}

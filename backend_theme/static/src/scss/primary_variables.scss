@@ -1,0 +1,36 @@
+//------------------------------------------------------------------------------
+// Backend Theme: colours and fonts of the web client.
+// First file of web._assets_primary_variables (manifest 'prepend'): before Odoo's and web_enterprise's
+// primary variables (which all use !default), whatever apps are installed, so these values win in
+// Community and in Enterprise.
+//------------------------------------------------------------------------------
+
+// Default colours of Odoo Enterprise: purple for the brand and the buttons, teal for the links and actions
+$o-community-color: #714B67;
+$o-enterprise-color: #714B67;
+$o-enterprise-action-color: #017E84;
+$o-brand-odoo: #714B67;
+$o-brand-primary: #714B67;
+$o-action: #017E84;
+$o-main-link-color: #017E84;
+
+// Navbar in the colours of the flag, white text (Enterprise 18+ default is a light navbar)
+$o-navbar-background: #0B1F4B;
+$o-navbar-entry-color: rgba(#FFFFFF, .92);
+$o-navbar-entry-color--hover: #FFFFFF;
+$o-navbar-entry-bg--hover: rgba(#000000, .18);
+$o-navbar-entry-color--active: #FFFFFF;
+$o-navbar-entry-bg--active: rgba(#000000, .26);
+$o-navbar-brand-color: #FFFFFF;
+$o-navbar-badge-color: #FFFFFF;
+
+// Interface font for Hindi and English, shipped with the module (scss/fonts.scss). Set on the
+// back-office font only: $o-system-fonts is also the "System fonts" choice of the Website app.
+$o-font-family-sans-serif: o-add-unicode-support-font(("Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"));
+
+// Theme colours used by the design (backend.scss, login.scss)
+$brand-color: #714B67;
+$accent-color: #FF9933;
+$page-background: #F8F9FA;
+$ink-color: #0B1F4B;
+$navbar-color: #0B1F4B;

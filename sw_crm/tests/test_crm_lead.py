@@ -1,4 +1,5 @@
 from odoo.exceptions import UserError
+from odoo.fields import Command
 from odoo.tests import tagged
 
 from .common import TestCrmLeadCommon
@@ -9,6 +10,18 @@ class TestCrmLead(TestCrmLeadCommon):
 
     def _create_rfq(self, lead):
         return self.env['purchase.order'].browse(lead.action_new_rfq()['res_id'])
+
+    def test_new_rfq_is_in_the_currency_of_the_vendor(self):
+        currency = self.env['res.currency'].create({
+            'name': 'TST', 'symbol': 'T', 'rate_ids': [Command.create({'name': '2020-01-01', 'rate': 0.5})]})
+        self.vendor.property_purchase_currency_id = currency
+        lead = self._create_lead([
+            {'product_id': self.socks.id}, {'product_id': self.socks.id, 'price_unit': 10.0}])
+
+        rfq = self._create_rfq(lead)
+
+        self.assertEqual(rfq.currency_id, currency)
+        self.assertEqual(rfq.order_line.mapped('price_unit'), [1.5, 5.0])
 
     def test_new_rfq_has_the_customer_and_the_products(self):
         lead = self._create_lead([

@@ -1,0 +1,159 @@
+//------------------------------------------------------------------------------
+// Backend Theme: login, password reset and sign-up pages (web.login_layout).
+// Scoped to .login-page, added by views/login_templates.xml. Two page structures, same look:
+// - without the website app: .login-page (the page) > .o_database_list (the card);
+// - with the website app the login page is a website page, its header and footer are kept:
+//   <main> > .oe_website_login_container.login-page (the card, around the form).
+//------------------------------------------------------------------------------
+
+// plain background of the page (without website) or of the website content area
+@mixin login-page-backdrop {
+    background-color: $page-background;
+}
+
+// thin purple band
+@mixin login-page-band {
+    content: '';
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: $brand-color;
+}
+
+// the white card with the purple top line: the box and its contents (login button)
+@mixin login-page-card {
+    @include login-page-card-box;
+    @include login-page-card-contents;
+}
+
+@mixin login-page-card-box {
+    max-width: 340px !important;
+    background: #FFFFFF !important;
+    border-top: 6px solid $brand-color !important;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 2.5rem rgba(#000000, .12);
+}
+
+@mixin login-page-card-contents {
+    .btn-primary {
+        background-color: $brand-color;
+        border-color: $brand-color;
+        color: #FFFFFF;
+        &:hover, &:focus, &:active {
+            background-color: darken($brand-color, 8%);
+            border-color: darken($brand-color, 8%);
+        }
+    }
+}
+
+$login-page-font: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+//------------------------------------------------------------------------------
+// Without the website app: the whole page
+//------------------------------------------------------------------------------
+
+.login-page:not(.oe_website_login_container) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    &::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: -1;
+        @include login-page-backdrop;
+    }
+    &::after {
+        @include login-page-band;
+        position: fixed;
+        top: 0;
+    }
+    .o_database_list {
+        @include login-page-card;
+        margin: 0 !important;  // centred by the page
+    }
+}
+
+.login-page:not(.oe_website_login_container) {
+    // interface font on the login page
+    font-family: $login-page-font;
+}
+
+//------------------------------------------------------------------------------
+// With the website app: the content area between the website header and footer.
+// #wrapwrap: above the website's own <main> rules (boxed layout, footer effects); only when <main> holds the
+// login container, so the other website pages keep their design.
+//------------------------------------------------------------------------------
+
+#wrapwrap > main:has(> .oe_website_login_container.login-page) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1rem;
+    @include login-page-backdrop;
+    &::before {
+        @include login-page-band;
+        position: absolute;
+        top: 0;
+    }
+    > .oe_website_login_container.login-page {
+        margin: 0;
+    }
+    // the other children of <main> (17.0/18.0 search modal holder, popups shown on every page) stay out of
+    // the layout: as flex items they would move the card
+    > :not(.oe_website_login_container) {
+        position: absolute;
+    }
+}
+
+main {
+    > .oe_website_login_container.login-page {
+        @include login-page-card-box;
+        width: 100%;
+        margin: 2rem auto;
+        padding: 1.25rem 1rem 1rem;
+        color: $ink-color;
+        font-family: $login-page-font;
+        // the theme's button colours: in the forms only (also the "Choose a user" list, div.oe_login_form),
+        // never on website builder content next to them
+        // website.ui.scss centres the forms alone (max-width 300px, margin 50px auto): the card does it here
+        .oe_login_form, .oe_signup_form, .oe_reset_password_form {
+            @include login-page-card-contents;
+            max-width: none;
+            margin: 0;
+        }
+    }
+    // 19.0+: content added with the website builder above or below the form (the .oe_structure drop zones are
+    // in the login container) keeps the full width: the container is then a plain box and the form (or the
+    // "Choose a user" list of 18.0+, inside its owl-component) the card
+    // (.oe_drop_zone: the editor's drop targets while a block is dragged are not content)
+    > .oe_website_login_container.login-page:has(> .oe_structure > :not(.oe_drop_zone)) {
+        max-width: none !important;
+        background: none !important;
+        border-top: 0 !important;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        color: inherit;
+        font-family: inherit;
+        > .oe_login_form, > owl-component .oe_login_form, > .oe_signup_form, > .oe_reset_password_form {
+            @include login-page-card-box;
+            width: 100%;
+            margin: 1.5rem auto;
+            padding: 1.25rem 1rem 1rem;
+            color: $ink-color;
+            font-family: $login-page-font;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    #wrapwrap > main:has(> .oe_website_login_container.login-page) {
+        padding: 2rem 1rem;
+    }
+}

@@ -3,7 +3,7 @@
     'version': '19.0.1.0.2',
     'category': 'Sales/Sales',
     'summary': 'Admin alerts when a sales order is confirmed, read-only deliveries for salespersons',
-    'author': 'Codetrade',
+    'author': 'Saraswati',
     'depends': ['sale_management', 'sale_stock', 'base_automation'],
     'data': [
         'security/security.xml',

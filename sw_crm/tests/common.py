@@ -7,7 +7,8 @@ class TestCrmLeadCommon(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.vendor = cls.env['res.partner'].create({'name': 'Test Vendor'})
+        cls.vendor = cls.env['res.partner'].create({
+            'name': 'Test Vendor', 'property_purchase_currency_id': cls.env.company.currency_id.id})
         cls.jeans, cls.socks = cls.env['product.product'].create([
             {
                 'name': 'Test Jeans',

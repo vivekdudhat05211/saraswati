@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Payroll comes without any salary rule: a simple structure to start from -->
+    <record id="salary_category_basic" model="hr.salary.rule.category">
+        <field name="name">Basic</field>
+        <field name="code">BASIC</field>
+    </record>
+    <record id="salary_category_allowance" model="hr.salary.rule.category">
+        <field name="name">Allowance</field>
+        <field name="code">ALW</field>
+    </record>
+    <record id="salary_category_deduction" model="hr.salary.rule.category">
+        <field name="name">Deduction</field>
+        <field name="code">DED</field>
+    </record>
+    <record id="salary_category_gross" model="hr.salary.rule.category">
+        <field name="name">Gross</field>
+        <field name="code">GROSS</field>
+    </record>
+    <record id="salary_category_net" model="hr.salary.rule.category">
+        <field name="name">Net</field>
+        <field name="code">NET</field>
+    </record>
+
+    <record id="salary_rule_basic" model="hr.salary.rule">
+        <field name="name">Basic Salary</field>
+        <field name="code">BASIC</field>
+        <field name="sequence">1</field>
+        <field name="category_id" ref="salary_category_basic"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = contract.wage</field>
+    </record>
+    <record id="salary_rule_commission" model="hr.salary.rule">
+        <field name="name">Sales Commission</field>
+        <field name="code">COMMISSION</field>
+        <field name="sequence">50</field>
+        <field name="category_id" ref="salary_category_allowance"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = bool(inputs.COMMISSION and inputs.COMMISSION.amount)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = inputs.COMMISSION.amount</field>
+    </record>
+    <record id="salary_rule_commission_input" model="hr.rule.input">
+        <field name="name">Sales Commission</field>
+        <field name="code">COMMISSION</field>
+        <field name="input_id" ref="salary_rule_commission"/>
+    </record>
+    <record id="salary_rule_gross" model="hr.salary.rule">
+        <field name="name">Gross Salary</field>
+        <field name="code">GROSS</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="salary_category_gross"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.BASIC + categories.ALW</field>
+    </record>
+    <record id="salary_rule_net" model="hr.salary.rule">
+        <field name="name">Net Salary</field>
+        <field name="code">NET</field>
+        <field name="sequence">200</field>
+        <field name="category_id" ref="salary_category_net"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.BASIC + categories.ALW + categories.DED</field>
+    </record>
+
+    <record id="salary_structure_commission" model="hr.payroll.structure">
+        <field name="name">Monthly Salary with Commission</field>
+        <field name="code">SALES</field>
+        <field name="rule_ids" eval="[(6, 0, [ref('salary_rule_basic'), ref('salary_rule_commission'), ref('salary_rule_gross'), ref('salary_rule_net')])]"/>
+    </record>
+</odoo>

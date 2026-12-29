@@ -2,7 +2,7 @@ from collections import defaultdict
 
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
-from odoo.tools import float_compare
+from odoo.tools import float_compare, float_is_zero
 
 
 class SaleOrderLine(models.Model):
@@ -131,7 +131,8 @@ class SaleOrderLine(models.Model):
 
     def _prepare_invoice_lines_vals_list(self, **optional_values):
         """Quotation / order = ONE line; invoice = one line per variant, all linked to that sale line,
-        so sales analysis, taxes and stock valuation are booked on the real variants."""
+        so sales analysis, taxes and stock valuation are booked on the real variants. A returned variant
+        has a negative quantity: it is deducted from the invoice, or makes a credit note."""
         self.ensure_one()
         if not self.variant_split:
             return super()._prepare_invoice_lines_vals_list(**optional_values)
@@ -144,7 +145,8 @@ class SaleOrderLine(models.Model):
                 'quantity': qty_to_invoice[product],
                 'name': product.display_name,
             }
-            for product in self._get_variant_split_products() if qty_to_invoice[product] > 0
+            for product in self._get_variant_split_products()
+            if not float_is_zero(qty_to_invoice[product], precision_rounding=self.product_uom_id.rounding or 0.01)
         ]
 
     def _get_variant_qty_to_invoice(self):

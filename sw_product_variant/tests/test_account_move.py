@@ -33,6 +33,23 @@ class TestAccountMove(TestVariantSplitCommon):
         self.assertEqual(self._get_invoiced_quantities(first_invoice), {small_red: 2.0, small_blue: 1.0})
         self.assertEqual(self._get_invoiced_quantities(second_invoice), {small_blue: 2.0})
 
+    def test_returned_variant_is_credited(self):
+        order = self._create_order(self.kurti, [2.0, 3.0])
+        order.action_confirm()
+        small_blue = self.kurti.product_variant_ids[1]
+        self._deliver(order.picking_ids)
+        order._create_invoices().action_post()
+        wizard = self.env['stock.return.picking'].create({'picking_id': order.picking_ids.id})
+        for line in wizard.product_return_moves:
+            line.write({'quantity': 1.0 if line.product_id == small_blue else 0.0, 'to_refund': True})
+        self._deliver(self.env['stock.picking'].browse(wizard.action_create_returns()['res_id']))
+
+        credit_note = order._create_invoices(final=True)
+
+        self.assertEqual(credit_note.move_type, 'out_refund')
+        self.assertEqual(self._get_invoiced_quantities(credit_note), {small_blue: 1.0})
+        self.assertEqual(order.order_line.qty_invoiced, 4.0)
+
     def test_split_line_is_shown_as_one_row(self):
         order = self._create_order(self.shirt, [2.0, 3.0], [
             Command.create({'product_id': self.cap.id, 'product_uom_qty': 4.0})])

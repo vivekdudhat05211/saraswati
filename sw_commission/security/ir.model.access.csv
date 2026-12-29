@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_salesperson_commission_salesman,salesperson.commission salesman,model_salesperson_commission,sales_team.group_sale_salesman,1,0,0,0
+access_salesperson_commission_payroll,salesperson.commission payroll officer,model_salesperson_commission,payroll.group_payroll_user,1,1,1,1
+access_salesperson_commission_line_salesman,salesperson.commission.line salesman,model_salesperson_commission_line,sales_team.group_sale_salesman,1,0,0,0
+access_salesperson_commission_line_payroll,salesperson.commission.line payroll officer,model_salesperson_commission_line,payroll.group_payroll_user,1,0,0,0
+access_salesperson_commission_payment_payroll,salesperson.commission.payment payroll officer,model_salesperson_commission_payment,payroll.group_payroll_user,1,0,0,0

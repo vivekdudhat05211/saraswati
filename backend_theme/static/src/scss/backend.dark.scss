@@ -1,0 +1,37 @@
+//------------------------------------------------------------------------------
+// Backend Theme: dark mode (web.assets_web_dark).
+//------------------------------------------------------------------------------
+
+.app-drawer {
+    color: #E8E8EE;
+    background-color: #1B1D26;
+    .app-drawer-app, .app-drawer-close {
+        color: #F2F2F6;
+    }
+    .app-drawer-empty {
+        color: rgba(#F2F2F6, .78);
+    }
+    .app-drawer-close {
+        background: rgba(#FFFFFF, .1);
+    }
+    .app-drawer-search {
+        color: #F2F2F6;
+        background: #262935;
+        border-color: rgba(#FFFFFF, .18);
+    }
+    .app-drawer-app:hover, .app-drawer-app:focus-visible {
+        background: rgba(#FFFFFF, .08);
+    }
+}
+
+body.o_home_menu_background:not(.o_home_menu_background_custom) {
+    background: #1B1D26 !important;
+    .o_home_menu .o_app .o_caption {
+        color: #F2F2F6;
+    }
+}
+
+.o_list_renderer .o_list_table thead {
+    background-color: transparent;
+    border-bottom-color: rgba(#A07C96, .6);
+}

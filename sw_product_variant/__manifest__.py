@@ -1,9 +1,9 @@
 {
     'name': 'SW Product Variant',
-    'version': '19.0.1.1.3',
+    'version': '19.0.1.1.4',
     'category': 'Sales/Sales',
     'summary': 'Multi-variant popup and variant split on sale orders, grouped invoices / delivery slips, variant gallery',
-    'author': 'Codetrade',
+    'author': 'Saraswati',
     'depends': ['sale_stock'],
     'data': [
         'views/product_template_views.xml',

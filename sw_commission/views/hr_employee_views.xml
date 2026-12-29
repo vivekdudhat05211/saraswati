@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.commission</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='payroll_information']//group[@name='payroll_group']" position="inside">
+                <group name="commission" string="Sales Commission">
+                    <field name="commission_target"/>
+                    <label for="commission_percent"/>
+                    <div class="o_row">
+                        <field name="commission_percent" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                        <span>% of the monthly sales</span>
+                    </div>
+                    <div colspan="2" class="alert alert-warning mb-0" role="alert"
+                         invisible="not commission_percent or user_id">
+                        Link a user in the Settings tab: the commission is based on the orders of that user.
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
